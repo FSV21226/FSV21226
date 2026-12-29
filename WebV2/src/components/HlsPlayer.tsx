@@ -66,6 +66,9 @@ type RemotePlaybackLike = {
 type WirelessVideo = HTMLVideoElement & {
   remote?: RemotePlaybackLike
   webkitShowPlaybackTargetPicker?: () => void
+  webkitEnterFullscreen?: () => void
+  webkitExitFullscreen?: () => void
+  webkitDisplayingFullscreen?: boolean
 }
 
 type CastSessionLike = {
@@ -529,11 +532,19 @@ export default function HlsPlayer({
   }, [selectedSource, sourceIndex, sources])
 
   useEffect(() => {
-    const handleFullscreen = () =>
-      setFullscreen(document.fullscreenElement === containerRef.current)
+    const video = videoRef.current as WirelessVideo | null
+    const handleFullscreen = () => {
+      setFullscreen(
+        document.fullscreenElement === containerRef.current ||
+          Boolean(video?.webkitDisplayingFullscreen),
+      )
+    }
     document.addEventListener('fullscreenchange', handleFullscreen)
-    return () =>
+    video?.addEventListener('webkitfullscreenchange', handleFullscreen)
+    return () => {
       document.removeEventListener('fullscreenchange', handleFullscreen)
+      video?.removeEventListener('webkitfullscreenchange', handleFullscreen)
+    }
   }, [])
 
   useEffect(() => {
@@ -634,8 +645,20 @@ export default function HlsPlayer({
   }
 
   async function toggleFullscreen() {
-    if (document.fullscreenElement) await document.exitFullscreen()
-    else await containerRef.current?.requestFullscreen()
+    const video = videoRef.current as WirelessVideo | null
+    if (document.fullscreenElement) {
+      await document.exitFullscreen()
+      return
+    }
+    if (video?.webkitDisplayingFullscreen) {
+      video.webkitExitFullscreen?.()
+      return
+    }
+    if (containerRef.current?.requestFullscreen) {
+      await containerRef.current.requestFullscreen()
+      return
+    }
+    video?.webkitEnterFullscreen?.()
   }
 
   const selectSource = (source: string) => {
