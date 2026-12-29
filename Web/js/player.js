@@ -397,7 +397,10 @@ async function chargerLecteur() {
       let hlsInstance = null;
       let disposeHlsUi = null;
       let preferredPlayer = "hls";
-      try { preferredPlayer = localStorage.getItem("fs_player_preference") || "hls"; } catch (_) {}
+      try {
+        preferredPlayer = localStorage.getItem("fs_player_preference") || "hls";
+        if (preferredPlayer === "vidzy") preferredPlayer = "hls";
+      } catch (_) {}
       let playerChoiceVersion = 0;
       const rememberPlayer = (name) => {
         playerChoiceVersion += 1;
@@ -433,7 +436,6 @@ async function chargerLecteur() {
         if (nextButton) nextButton.style.display = "none";
         const videoUrl = (serie.videoUrl || "").trim();
         if (serie.tmdbId) {
-          playerOptions.vidzy = construireUrlVidzy(serie.tmdbId, "film");
           playerOptions.vidrock = construireUrlVidrock(serie.tmdbId, "film");
           playerOptions.frembed = construireUrlFrembed(serie.tmdbId, "film");
           playerOptions.cinesrc = construireUrlCineSrc(serie.tmdbId, "film");
@@ -590,17 +592,13 @@ async function chargerLecteur() {
         return /^https:\/\/vidrock\.ru\//i.test((url || "").trim());
       }
 
-      function construireUrlVidzy(tmdbId, type, saisonNumero, episodeNumero) {
-        if (!tmdbId) return null;
-        const id = Number(tmdbId);
-        if (!Number.isFinite(id) || id <= 0) return null;
-        if (type === "film") {
-          return `https://vidzy.org/movie/${encodeURIComponent(id)}/vf?autoplay=1&color=2b7fff`;
+      function estUrlVidzy(url) {
+        try {
+          const hostname = new URL(url, window.location.origin).hostname.toLowerCase();
+          return hostname === "vidzy.org" || hostname === "www.vidzy.org";
+        } catch (_) {
+          return false;
         }
-        if (type === "serie" && Number.isFinite(Number(saisonNumero)) && Number.isFinite(Number(episodeNumero))) {
-          return `https://vidzy.org/serie/${encodeURIComponent(id)}/${encodeURIComponent(saisonNumero)}/${encodeURIComponent(episodeNumero)}/vf?autoplay=1&autonext=1&color=2b7fff`;
-        }
-        return null;
       }
 
       function construireUrlVidrock(tmdbId, type, saisonNumero, episodeNumero) {
@@ -1333,7 +1331,7 @@ async function chargerLecteur() {
           tmdbId: serie.tmdbId || episode?.tmdbId,
           season: estFilm ? undefined : saison?.numero,
           episode: estFilm ? undefined : episode?.numero,
-          candidates: [playerOptions.vidzy, playerOptions.vidrock].filter(Boolean),
+          candidates: [playerOptions.vidrock].filter(Boolean),
         });
         if (!sources.length) return false;
         premiumHlsSources = sources;
@@ -1416,9 +1414,11 @@ async function chargerLecteur() {
         }
 
         if (initialChoiceVersion !== playerChoiceVersion) return;
-        const fallbackUrl = playerOptions.vidzy || fallbackPersonnalise || playerOptions.vidrock;
+        const fallbackUrl =
+          (!estUrlVidzy(fallbackPersonnalise) ? fallbackPersonnalise : null) ||
+          playerOptions.vidrock;
         if (fallbackUrl) {
-          mettreAJourBoutonsLecteur(playerOptions, playerOptions.vidzy ? "vidzy" : "vidrock");
+          mettreAJourBoutonsLecteur(playerOptions, "vidrock");
           afficherLecteurVideo(fallbackUrl);
           return;
         }
@@ -1430,6 +1430,12 @@ async function chargerLecteur() {
       async function afficherLecteurVideo(videoUrl) {
         if (!videoUrl) {
           container.innerHTML = "<p>Aucune URL vidéo disponible.</p>";
+          masquerSwitchLangue();
+          return;
+        }
+        if (estUrlVidzy(videoUrl)) {
+          container.innerHTML = '<p role="alert">Vidzy n’est plus disponible. Utilisez HLS ou un autre lecteur.</p>';
+          container.setAttribute("aria-busy", "false");
           masquerSwitchLangue();
           return;
         }
@@ -1521,7 +1527,7 @@ async function chargerLecteur() {
       function afficherIframeSecurisee(url) {
         let cible;
         try { cible = new URL(url, window.location.origin); } catch (_) { cible = null; }
-        const hotesAutorises = ["vidzy.org", "www.vidzy.org", "vidrock.ru", "www.vidrock.ru", "vromov.com", "www.vromov.com", "frembed.surf", "cinesrc.st", "mostream.us"];
+        const hotesAutorises = ["vidrock.ru", "www.vidrock.ru", "vromov.com", "www.vromov.com", "frembed.surf", "cinesrc.st", "mostream.us"];
         if (!cible || cible.protocol !== "https:" || !hotesAutorises.includes(cible.hostname.toLowerCase())) {
           container.innerHTML = '<p role="alert">Ce lecteur externe n’est pas autorisé.</p>';
           container.setAttribute("aria-busy", "false");
@@ -1543,9 +1549,6 @@ async function chargerLecteur() {
       const tmdbIdForPlayer = (serie && serie.tmdbId) || (episode && episode.tmdbId) || null;
 
       if (tmdbIdForPlayer) {
-        playerOptions.vidzy = estFilm
-          ? construireUrlVidzy(tmdbIdForPlayer, "film")
-          : construireUrlVidzy(tmdbIdForPlayer, "serie", saison && saison.numero, episode && episode.numero);
         playerOptions.vidrock = estFilm
           ? construireUrlVidrock(tmdbIdForPlayer, "film")
           : construireUrlVidrock(tmdbIdForPlayer, "serie", saison && saison.numero, episode && episode.numero);
@@ -1571,7 +1574,7 @@ async function chargerLecteur() {
         return;
       }
 
-      if (videoUrl) {
+      if (videoUrl && !estUrlVidzy(videoUrl)) {
         afficherLecteurVideo(videoUrl);
         return;
       }
@@ -1620,20 +1623,6 @@ async function chargerLecteur() {
         }
       } catch (e) {
         console.warn('Erreur lors de la tentative de lecture via Vidrock', e);
-      }
-
-      try {
-        const vidzyImdbRaw = (episode && episode.imdbId) || (serie && serie.imdbId) || null;
-        if (vidzyImdbRaw) {
-          const vidzyImdb = (vidzyImdbRaw || '').replace(/^tt/, '');
-          if (vidzyImdb) {
-            const vidzyUrl = `https://vidzy.org/movie/${encodeURIComponent(vidzyImdb)}/vf`;
-            afficherLecteurVideo(vidzyUrl);
-            return;
-          }
-        }
-      } catch (e) {
-        console.warn('Erreur lors de la tentative de lecture via Vidzy', e);
       }
 
       try {

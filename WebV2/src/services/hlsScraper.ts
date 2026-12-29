@@ -20,6 +20,15 @@ type FindPremiumHlsSourcesParams = {
 
 let lastDiagnostic: string | null = null
 
+function isVidzyUrl(url: string) {
+  try {
+    const hostname = new URL(url).hostname.toLowerCase()
+    return hostname === 'vidzy.org' || hostname === 'www.vidzy.org'
+  } catch {
+    return false
+  }
+}
+
 function getProxyApi() {
   const win = window as ExtractorWindow
   return win.PROXIES_EMBED_API || API_BASE_URL
@@ -37,6 +46,7 @@ async function tryExtension(type: string | null, url: string) {
 }
 
 async function callProxyGeneric(targetUrl: string) {
+  if (isVidzyUrl(targetUrl)) return null
   try {
     const response = await fetch(
       `${getProxyApi()}/api/extract-generic?url=${encodeURIComponent(targetUrl)}`,
@@ -51,7 +61,6 @@ async function callProxyGeneric(targetUrl: string) {
 
 function detectExtractorType(url: string) {
   const value = url.toLowerCase()
-  if (value.includes('vidzy')) return 'vidzy'
   if (value.includes('vidmoly') || value.includes('ansembed')) return 'vidmoly'
   if (value.includes('fsvid')) return 'fsvid'
   if (value.includes('uqload')) return 'uqload'
@@ -61,7 +70,7 @@ function detectExtractorType(url: string) {
 }
 
 export async function extractFromPageUrl(pageUrl: string) {
-  if (!pageUrl) return null
+  if (!pageUrl || isVidzyUrl(pageUrl)) return null
   const extensionResult = await tryExtension(null, pageUrl)
   if (extensionResult) return extensionResult
   return callProxyGeneric(pageUrl)
@@ -114,7 +123,9 @@ export async function findPremiumHlsSources({
   try {
     const urlsToResolve = candidates.filter(
       (url, index, all) =>
-        typeof url === 'string' && all.indexOf(url) === index,
+        typeof url === 'string' &&
+        !isVidzyUrl(url) &&
+        all.indexOf(url) === index,
     )
     const locallyResolved: Array<HlsSource | null> = await Promise.all(
       urlsToResolve.map(async (url, index) => {

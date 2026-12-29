@@ -42,6 +42,16 @@ type CaptionTrack = {
   label: string
 }
 
+function isVidzyUrl(url?: string) {
+  if (!url) return false
+  try {
+    const hostname = new URL(url).hostname.toLowerCase()
+    return hostname === 'vidzy.org' || hostname === 'www.vidzy.org'
+  } catch {
+    return false
+  }
+}
+
 type RemotePlaybackLike = {
   state?: 'connecting' | 'connected' | 'disconnected'
   watchAvailability?: (
@@ -342,7 +352,8 @@ export default function HlsPlayer({
           tmdbId,
           season,
           episode,
-          candidates: directUrl ? [directUrl] : [],
+          candidates:
+            directUrl && !isVidzyUrl(directUrl) ? [directUrl] : [],
         })
         const directSource =
           !discovered.length &&
