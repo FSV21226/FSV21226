@@ -52,6 +52,14 @@ function isVidzyUrl(url?: string) {
   }
 }
 
+function isIOSDevice() {
+  const userAgent = navigator.userAgent || ''
+  return (
+    /iPad|iPhone|iPod/.test(userAgent) ||
+    (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)
+  )
+}
+
 type RemotePlaybackLike = {
   state?: 'connecting' | 'connected' | 'disconnected'
   watchAvailability?: (
@@ -238,6 +246,7 @@ export default function HlsPlayer({
   const selectedExternal = externalSources.find(
     (source) => source.id === selectedSource,
   )
+  const iosDevice = isIOSDevice()
 
   useEffect(() => {
     const video = videoRef.current as WirelessVideo | null
@@ -718,7 +727,11 @@ export default function HlsPlayer({
           allow="autoplay; fullscreen; picture-in-picture"
           allowFullScreen
           referrerPolicy="strict-origin-when-cross-origin"
-          sandbox="allow-scripts allow-same-origin allow-forms allow-presentation"
+          sandbox={
+            iosDevice
+              ? undefined
+              : 'allow-scripts allow-same-origin allow-forms allow-presentation'
+          }
           className="h-full w-full border-0"
         />
       ) : (
