@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<script defer src="https://cloud.umami.is/script.js" data-website-id="b5afd5fe-b4c7-48dc-a3d2-17f2710abf94"></script>
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lecteur — FirstSeries Streaming</title>
+  <meta name="description" content="Poursuis ta lecture sur FirstSeries.">
+  <meta property="og:type" content="video.other"><meta property="og:title" content="FirstSeries Streaming"><meta property="og:description" content="Films, séries et sagas au même endroit."><meta property="og:image" content="https://firstseries.org/assets/og.png">
+  <meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://firstseries.org/assets/og.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css?v=28">
+  <link rel="stylesheet" href="/css/auth.css?v=7">
+  <link rel="stylesheet" href="/css/cinema-site.css?v=1">
+  <link rel="stylesheet" href="/css/community.css?v=9">
+  <link rel="stylesheet" href="/css/tv-navigation.css?v=2">
+  <script defer src="/js/tv-navigation.js?v=1"></script>
+</head>
+<body class="watch-page cinema-site">
+<header class="site-header watch-header">
+    <a href="/app.html" class="logo" aria-label="FirstSeries — Accueil"><img src="/assets/logo-firstseries.svg" alt="FirstSeries"></a>
+    <nav class="cinema-navigation" aria-label="Navigation principale"><a href="/app.html">Accueil</a><a href="/app.html?type=serie">Séries</a><a href="/app.html?type=film">Films</a><a href="/sagas.html">Sagas</a><a href="/search">Recherche</a></nav>
+    <div class="header-right" id="header-auth-zone">
+      <button type="button" class="auth-open-btn" data-auth-open>Compte</button>
+      <div class="user-menu" data-user-menu hidden>
+        <button type="button" class="user-menu-button" data-user-menu-button>
+          <span class="user-avatar" data-user-avatar>?</span>
+          <span class="user-name" data-user-name></span>
+        </button>
+        <div class="user-menu-panel" data-user-menu-panel hidden>
+          <div class="user-menu-email" data-user-menu-email></div>
+          <button type="button" data-logout-button>Se déconnecter</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="watch-main">
+    <section class="watch-stage" aria-label="Zone de lecture">
+      <div class="watch-topbar">
+        <a id="retour-serie" class="retour-serie" href="#"><span aria-hidden="true">←</span> Retour au contenu</a>
+        <span class="watch-status"><span aria-hidden="true"></span> Lecture en cours</span>
+      </div>
+
+      <div class="watch-toolbar">
+        <div class="player-switch" id="player-switch" role="group" aria-label="Choisir le lecteur">
+          <button type="button" class="player-btn" data-player="hls" aria-pressed="false">HLS</button>
+          <button type="button" class="player-btn" data-player="vidzy" aria-pressed="false">Vidzy</button>
+          <button type="button" class="player-btn" data-player="frembed" aria-pressed="false">Frembed · VF</button>
+          <button type="button" class="player-btn" data-player="cinesrc" aria-pressed="false">CineSrc · jusqu’à 1080p</button>
+          <button type="button" class="player-btn" data-player="mostream" aria-pressed="false">MoStream</button>
+        </div>
+        <div class="watch-toolbar-copy">
+          <span class="watch-kicker">Expérience cinéma</span>
+        </div>
+      </div>
+
+      <div class="watch-layout">
+        <article class="video-infos">
+        <span class="watch-kicker">À l’écran</span>
+        <h1 id="episode-titre">Chargement...</h1>
+        <p class="watch-tagline" id="watch-tagline" hidden></p>
+        <div class="watch-meta-strip" id="watch-meta-strip" aria-label="Informations principales"></div>
+        <div class="watch-genres" id="watch-genres"></div>
+        <p id="serie-synopsis-player"></p>
+        <div class="player-nav-buttons">
+          <button id="btn-prev-episode" class="action-button secondary" type="button"><span aria-hidden="true">←</span> Épisode précédent</button>
+          <button id="btn-next-episode" class="action-button" type="button">Épisode suivant <span aria-hidden="true">→</span></button>
+        </div>
+        </article>
+
+        <div class="player-shell">
+          <div class="player-shell-glow" aria-hidden="true"></div>
+          <div id="player-container" class="player-container" aria-live="polite" aria-busy="true"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="watch-discovery" id="watch-discovery" hidden>
+      <div class="watch-section-heading">
+        <div><span class="watch-kicker">Tout savoir</span><h2>Informations sur le contenu</h2></div>
+        <a id="watch-tmdb-link" class="watch-source-link" href="#" target="_blank" rel="noopener">Voir sur TMDB ↗</a>
+      </div>
+      <div class="watch-facts" id="watch-facts"></div>
+
+      <section class="watch-cast-section" id="watch-cast-section" hidden>
+        <div class="watch-subheading"><h3>Distribution</h3><span id="watch-cast-count"></span></div>
+        <div class="watch-cast-track" id="watch-cast-track"></div>
+      </section>
+
+      <section class="watch-media-section" id="watch-media-section" hidden>
+        <div class="watch-subheading"><h3>Vidéos et images</h3></div>
+        <div class="watch-videos" id="watch-videos"></div>
+        <div class="watch-gallery" id="watch-gallery"></div>
+      </section>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+  <p>FirstSeries Streaming x MaxiPhasme</p>
+  </footer>
+
+  <script src="/js/data.js?v=7"></script>
+  <script src="/vendor/hls.js"></script>
+  <script src="/js/extractM3u8.js?v=4"></script>
+  <script src="/js/adgate.js?v=4"></script>
+  <script src="/js/player.js?v=23"></script>
+  <script src="/js/user-auth.js?v=7"></script>
+  <script src="/js/discovery.js?v=1"></script>
+  <script src="/js/community.js?v=6"></script>
+</body>
+</html>

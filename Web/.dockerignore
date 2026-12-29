@@ -1,0 +1,17 @@
+.git
+.env
+.env.*
+node_modules
+.catalog-cache
+*.log
+.tv-update-*
+**/.buildResult
+android
+windows
+samsung-tv
+samsung-tv-package
+samsung-tv.zip
+
+# Catalogue import cache and private backups
+.catalog-cache/
+.env.*

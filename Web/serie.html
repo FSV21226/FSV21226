@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<script defer src="https://cloud.umami.is/script.js" data-website-id="b5afd5fe-b4c7-48dc-a3d2-17f2710abf94"></script>
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-WK2QPG54');</script>
+  <link rel="icon" type="image/x-icon" href="/favicon.ico">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Série — FirstSeries Streaming</title>
+  <meta name="description" content="Découvre les informations, saisons et épisodes de cette œuvre sur FirstSeries.">
+  <meta property="og:type" content="video.tv_show"><meta property="og:title" content="FirstSeries Streaming"><meta property="og:description" content="Films, séries et sagas au même endroit."><meta property="og:image" content="https://firstseries.org/assets/og.png">
+  <meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://firstseries.org/assets/og.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css?v=25">
+  <link rel="stylesheet" href="/css/auth.css?v=7">
+  <link rel="stylesheet" href="/css/cinema-site.css?v=2">
+  <link rel="stylesheet" href="/css/community.css?v=9">
+  <link rel="stylesheet" href="/css/tv-navigation.css?v=1">
+  <script defer src="/js/tv-navigation.js?v=1"></script>
+</head>
+<body class="cinema-site">
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WK2QPG54"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <header class="site-header">
+    <div class="header-left">
+      <a href="/app.html" class="logo" aria-label="FirstSeries — Accueil"><img src="/assets/logo-firstseries.svg" alt="FirstSeries"></a>
+    </div>
+    <nav class="cinema-navigation" aria-label="Navigation principale"><a href="/app.html">Accueil</a><a href="/app.html?type=serie">Séries</a><a href="/app.html?type=film">Films</a><a href="/sagas.html">Sagas</a><a href="/search">Recherche</a></nav>
+    <div class="header-right" id="header-auth-zone">
+      <button type="button" class="auth-open-btn" data-auth-open>Compte</button>
+      <div class="user-menu" data-user-menu hidden>
+        <button type="button" class="user-menu-button" data-user-menu-button>
+          <span class="user-avatar" data-user-avatar>?</span>
+          <span class="user-name" data-user-name></span>
+        </button>
+        <div class="user-menu-panel" data-user-menu-panel hidden>
+          <div class="user-menu-email" data-user-menu-email></div>
+          <button type="button" data-logout-button>Se déconnecter</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="detail-page">
+    <section class="series-hub">
+    <section class="detail-hero is-loading">
+      <img class="cinema-detail-backdrop" id="cinema-detail-backdrop" alt="" hidden>
+      <div class="detail-poster-wrap">
+        <img id="serie-affiche" src="" alt="" decoding="async">
+      </div>
+      <div class="detail-content">
+        <div class="detail-badges">
+          <span id="serie-type-badge" class="detail-badge">Série</span>
+          <span id="serie-meta-badge" class="detail-badge secondary">Chargement...</span>
+        </div>
+        <h1 id="serie-titre">Chargement...</h1>
+        <div class="detail-meta">
+          <span id="serie-genres" class="meta-pill"></span>
+          <span id="serie-stats" class="meta-pill muted"></span>
+          <span id="serie-date" class="meta-pill muted"></span>
+        </div>
+        <p id="serie-synopsis" class="detail-synopsis"></p>
+        <div class="serie-actions">
+          <button id="btn-play-premier-episode" class="action-button" type="button">Lire le premier épisode</button>
+          <button id="btn-share-serie" class="action-button secondary" type="button">Partager la série</button>
+        </div>
+      </div>
+
+    </section>
+
+    <section class="detail-section episode-browser is-loading" id="episodes-section">
+      <div class="episode-browser-header">
+        <div>
+          <span class="watch-kicker">Regarder la série</span>
+          <h2>Épisodes</h2>
+          <p>Choisis une saison et reprends l’histoire là où tu l’as laissée.</p>
+        </div>
+        <span id="detail-count" class="episode-library-count">Chargement...</span>
+      </div>
+      <div class="season-navigation">
+        <span class="season-navigation-label">Saison</span>
+        <div class="saisons-tabs" id="saisons-tabs" role="tablist" aria-label="Saisons"></div>
+      </div>
+      <div class="episodes-list" id="episodes-list" aria-live="polite" aria-busy="true">
+        <div class="episode-loading-line"></div>
+        <div class="episode-loading-line"></div>
+        <div class="episode-loading-line"></div>
+      </div>
+    </section>
+        <section class="watch-discovery serie-inline-details" id="serie-details-discovery" hidden>
+          <div class="watch-section-heading">
+            <div><span class="watch-kicker">Informations TMDB</span><h2>À propos de la série</h2></div>
+            <a id="serie-details-tmdb-link" class="watch-source-link" href="#" target="_blank" rel="noopener">Voir sur TMDB ↗</a>
+          </div>
+          <div class="watch-meta-strip" id="serie-details-meta"></div>
+          <div class="watch-facts" id="serie-details-facts"></div>
+          <section class="watch-cast-section" id="serie-details-cast-section" hidden>
+            <div class="watch-subheading"><h3>Distribution</h3><span id="serie-details-cast-count"></span></div>
+            <div class="watch-cast-track" id="serie-details-cast-track"></div>
+          </section>
+        </section>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>FirstSeries Streaming x MaxiPhasme6</p>
+  </footer>
+
+  <script src="/js/data.js?v=7"></script>
+  <script src="/js/adgate.js?v=4"></script>
+  <script src="/js/serie-details.js?v=2"></script>
+  <script src="/js/serie.js?v=2"></script>
+  <script src="/js/prefetch.js?v=2"></script>
+  <script src="/js/user-auth.js?v=7"></script>
+  <script src="/js/discovery.js?v=1"></script>
+  <script src="/js/community.js?v=6"></script>
+</body>
+</html>

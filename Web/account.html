@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Mon Compte - FirstSeries</title>
+	<meta name="description" content="Gère ton compte, tes profils et tes préférences FirstSeries.">
+	<meta name="robots" content="noindex">
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+	<link rel="stylesheet" href="/css/style.css?v=25">
+	<link rel="stylesheet" href="/css/auth.css?v=7">
+	<style>
+	.account-page { min-height: 100vh; padding: 112px 20px 48px; }
+	.account-main { width: min(1120px, 100%); margin: 0 auto; }
+	.account-heading { display: flex; justify-content: space-between; align-items: end; gap: 24px; margin-bottom: 28px; }
+	.account-kicker { color: var(--accent); font-size: .75rem; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; margin-bottom: 8px; }
+	.account-heading h1 { margin: 0; font-family: var(--font-display); font-size: clamp(2rem, 5vw, 3.4rem); line-height: 1; }
+	.account-heading p { color: var(--text-muted); margin: 12px 0 0; }
+	.account-back { color: var(--text); border: 1px solid var(--border); border-radius: 999px; padding: .65rem 1rem; text-decoration: none; white-space: nowrap; transition: border-color .2s, color .2s; }
+	.account-back:hover { border-color: var(--accent); color: var(--accent); }
+	.account-profile { display: flex; align-items: center; gap: 18px; padding: 24px; margin-bottom: 18px; border: 1px solid var(--border); border-radius: var(--radius-lg); background: linear-gradient(110deg, rgba(34,211,238,.13), rgba(255,255,255,.04)); box-shadow: var(--shadow); }
+	.account-avatar { display: grid; place-items: center; flex: 0 0 68px; width: 68px; height: 68px; border-radius: 50%; background: var(--gradient); color: #001018; font-size: 1.8rem; font-weight: 800; }
+	.account-avatar img { width: 100%; height: 100%; object-fit: cover; border-radius: inherit; }
+	.account-profile h2 { margin: 0 0 5px; font-family: var(--font-display); font-size: 1.35rem; }
+	.account-profile p { color: var(--text-muted); margin: 0; font-size: .9rem; }
+	.account-profile .account-action { margin-top: 12px; }
+	.account-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+	.account-card { min-height: 170px; padding: 22px; border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--bg-card); }
+	.account-card h3 { margin: 0 0 18px; font-family: var(--font-display); font-size: 1.15rem; }
+	.account-card p { color: var(--text-muted); line-height: 1.55; font-size: .9rem; }
+	.account-profile-list { display: grid; gap: 10px; margin-bottom: 18px; }
+	 .account-profile-item { display: flex; align-items: center; gap: 10px; color: var(--text); font-weight: 600; }
+	 .account-profile-item button { margin-left: auto; border: 1px solid rgba(255, 95, 109, .45); border-radius: 6px; padding: 5px 8px; background: transparent; color: #ff7d88; cursor: pointer; font: inherit; font-size: .75rem; }
+	.account-profile-item span { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 8px; background: var(--accent); color: #001018; font-size: .8rem; }
+	.account-profile-item span img { width: 100%; height: 100%; object-fit: cover; border-radius: inherit; }
+	.avatar-options { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 8px; }
+	.avatar-option { width: 38px; height: 38px; border: 2px solid transparent; border-radius: 50%; background: var(--gradient); cursor: pointer; font-size: 1.15rem; }
+	.avatar-option:hover, .avatar-option.is-selected { border-color: #fff; transform: scale(1.08); }
+	.account-label { color: var(--text-muted); font-size: .78rem; margin: 0 0 5px; }
+	.account-value { color: var(--text); font-weight: 600; margin: 0 0 18px; }
+	.account-setting { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 11px 0; border-top: 1px solid var(--border); color: var(--text); font-size: .88rem; }
+	.account-setting input, .account-setting select { accent-color: var(--accent); }
+	.account-muted-action { background: transparent; color: var(--text); border-color: var(--border); }
+	.account-profile-item button { white-space: nowrap; }
+	.account-action { display: inline-flex; align-items: center; justify-content: center; min-height: 38px; padding: 0 14px; border: 1px solid var(--accent); border-radius: 8px; background: var(--gradient); color: #001018; text-decoration: none; font-size: .82rem; font-weight: 800; }
+	.account-card--danger { border-color: rgba(255,106,158,.3); }
+	.account-card--danger .account-action { border-color: #ff6a9e; background: transparent; color: #ff8bb2; }
+		.account-card--danger .account-action:hover { background: rgba(255,106,158,.12); }
+		@media (max-width: 640px) {
+			.account-page { padding: 98px 14px 32px; }
+	.account-heading { display: block; }
+	.account-back { display: inline-flex; margin-top: 18px; }
+	.account-grid { grid-template-columns: 1fr; }
+			.account-profile { padding: 18px; }
+		}
+	</style>
+  <link rel="stylesheet" href="/css/cinema-site.css?v=1">
+  <link rel="stylesheet" href="/css/community.css?v=9">
+  <link rel="stylesheet" href="/css/tv-navigation.css?v=1">
+  <script defer src="/js/tv-navigation.js?v=1"></script>
+</head>
+<body class="cinema-site">
+	<header class="site-header">
+		<div class="header-left">
+			<a href="/app.html" class="logo" aria-label="FirstSeries — Accueil"><img src="/assets/logo-firstseries.svg" alt="FirstSeries"></a>
+		</div>
+		<div class="header-center">
+			<nav class="cinema-navigation" aria-label="Navigation principale"><a href="/app.html">Accueil</a><a href="/app.html?type=serie">Séries</a><a href="/app.html?type=film">Films</a><a href="/sagas.html">Sagas</a><a href="/search">Recherche</a></nav>
+		</div>
+		<div class="header-right" id="header-auth-zone"></div>
+	</header>
+
+	<main class="account-page">
+		<div class="account-main">
+			<div class="account-heading">
+				<div>
+		  <div class="account-kicker">Espace personnel</div>
+		  <h1>Mon compte</h1>
+		  <p>Retrouvez vos profils, votre historique et vos paramètres.</p>
+				</div>
+				<a class="account-back" href="/app.html">Retour au catalogue</a>
+			</div>
+
+			<section class="account-profile">
+				<div class="account-avatar" data-account-avatar>E</div>
+				<div>
+					<h2 data-account-profile-name>Profil</h2>
+					<p data-account-email>Votre espace FirstSeries</p>
+					<button class="account-action account-muted-action" type="button" data-edit-active-profile>Modifier le profil et l’avatar</button>
+				</div>
+			</section>
+
+			<section class="account-grid">
+				<article class="account-card">
+					<h3>Informations</h3>
+					<p class="account-label">Email connecté</p>
+					<p class="account-value" data-account-email-value>Compte connecté</p>
+					  <button class="account-action" type="button" data-change-password>Changer le mot de passe</button>
+					  <button class="account-action account-muted-action" type="button" data-logout-all>Déconnexion de tous les appareils</button>
+				</article>
+				<article class="account-card">
+					<h3>Profils</h3>
+					<div class="account-profile-list" data-profile-list>
+						<div class="account-profile-item"><span>E</span> Erwan</div>
+					</div>
+					  <button class="account-action" type="button" data-add-profile>Ajouter un profil</button>
+				</article>
+				<article class="account-card">
+					<h3>Communications</h3>
+					<label class="account-setting">Recevoir les communications <input type="checkbox" data-notifications></label>
+					<p>Contrôle les informations envoyées par FirstSeries.</p>
+				</article>
+				<article class="account-card">
+					<h3>Confidentialité</h3>
+					<label class="account-setting" for="privacy-mode">Historique de lecture <select id="privacy-mode" data-privacy-mode><option value="standard">Personnalisé</option><option value="minimal">Minimal</option></select></label>
+					<p>Le mode minimal limite les données conservées pour ton compte.</p>
+				</article>
+				<article class="account-card">
+					<h3>Abonnement et paiements</h3>
+					<p>Aucun abonnement actif. La facturation et les moyens de paiement seront disponibles lorsqu’une offre FirstSeries sera activée.</p>
+					<p class="account-label">Historique de facturation : aucun relevé</p>
+				</article>
+				<article class="account-card">
+		  <h3>Continuer à regarder</h3>
+		  <p>Les contenus repris apparaîtront ici lorsque vous aurez commencé une lecture.</p>
+		  <a class="account-action" href="/app.html">Voir le catalogue</a>
+				</article>
+				<article class="account-card account-card--danger">
+					<h3>Zone sensible</h3>
+					<p>La suppression du compte efface définitivement vos données.</p>
+					  <button class="account-action" type="button" data-delete-account>Supprimer le compte</button>
+				</article>
+			</section>
+		</div>
+	</main>
+
+	<div class="auth-modal-overlay profile-create-overlay" data-account-profile-overlay hidden>
+		<div class="auth-modal">
+			<div class="auth-card">
+				<button type="button" class="auth-modal-close" data-account-profile-close>✕</button>
+				<div class="auth-card-head">
+					<span class="auth-kicker">Nouveau profil</span>
+					<h2>Créer un profil</h2>
+					<p>Choisis un nom pour personnaliser ton espace.</p>
+				</div>
+				<form class="auth-form" data-account-profile-form>
+					<label for="account-profile-name">Nom du profil</label>
+					<input id="account-profile-name" type="text" maxlength="30" required autocomplete="off" placeholder="Ex. Erwan">
+					<label for="account-profile-avatar">Avatar ou image (URL)</label>
+					<input id="account-profile-avatar" type="text" maxlength="300" autocomplete="off" placeholder="https://..."><button class="auth-submit" type="submit">Créer le profil</button>
+					<div class="avatar-options" data-avatar-options aria-label="Avatars disponibles"></div>
+				</form>
+			</div>
+		</div>
+	</div>
+	<div class="auth-modal-overlay profile-create-overlay" data-account-edit-overlay hidden>
+		<div class="auth-modal"><div class="auth-card">
+			<button type="button" class="auth-modal-close" data-account-edit-close>✕</button>
+			<div class="auth-card-head"><span class="auth-kicker">Profil</span><h2>Modifier le profil</h2><p>Personnalise ton nom et ton avatar.</p></div>
+			<form class="auth-form" data-account-edit-form>
+				<label for="account-edit-name">Nom du profil</label><input id="account-edit-name" type="text" maxlength="30" required autocomplete="off">
+				<label for="account-edit-avatar">Avatar ou image (URL)</label><input id="account-edit-avatar" type="text" maxlength="300" autocomplete="off" placeholder="Choisir un avatar ou coller une URL">
+				<div class="avatar-options" data-edit-avatar-options aria-label="Avatars disponibles"></div>
+				<button class="auth-submit" type="submit">Enregistrer</button>
+			</form>
+		</div></div>
+	</div>
+
+	<script src="/js/user-auth.js"></script>
+	<script>
+		(() => {
+			const streamingAvatars = ["🚀", "🦊", "🐼", "🦁", "🐯", "🐨", "🌙", "⚡", "🎧", "🎮", "🔥", "⭐"];
+			const getHeaders = () => ({ "Content-Type": "application/json" });
+			const request = async (url, options = {}) => {
+				const response = await fetch(url, { credentials: "same-origin", ...options, headers: { ...getHeaders(), ...(options.headers || {}) } });
+				const data = await response.json().catch(() => ({}));
+				if (!response.ok) throw new Error(data.erreur || "Une erreur est survenue.");
+				return data;
+			};
+			const showError = (error) => window.alert(error.message || "Une erreur est survenue.");
+			const avatarOptions = document.querySelector("[data-avatar-options]");
+			if (avatarOptions) streamingAvatars.forEach((avatar) => { const button = document.createElement("button"); button.type = "button"; button.className = "avatar-option"; button.textContent = avatar; button.title = `Choisir ${avatar}`; button.addEventListener("click", () => { document.querySelector("#account-profile-avatar").value = avatar; avatarOptions.querySelectorAll(".avatar-option").forEach((item) => item.classList.remove("is-selected")); button.classList.add("is-selected"); }); avatarOptions.appendChild(button); });
+			let activeAccountProfile = null;
+			const updateProfile = (profile) => { const overlay = document.querySelector("[data-account-edit-overlay]"); overlay.hidden = false; document.querySelector("#account-edit-name").value = profile.name || ""; document.querySelector("#account-edit-avatar").value = profile.avatar || ""; overlay.dataset.profileId = profile.id; };
+			const loadProfiles = async () => {
+				try {
+					const profiles = await request("/api/account/profiles");
+					const list = document.querySelector("[data-profile-list]");
+					if (!list || !Array.isArray(profiles) || !profiles.length) return;
+					list.replaceChildren(...profiles.map((profile) => {
+						const item = document.createElement("div");
+						const avatar = document.createElement("span");
+						const initial = Array.from((profile.name || "P").trim())[0]?.toUpperCase() || "P";
+						if (profile.avatar && /^https?:\/\//i.test(profile.avatar)) { const image = document.createElement("img"); image.src = profile.avatar; image.alt = ""; avatar.appendChild(image); } else avatar.textContent = profile.avatar || initial;
+						item.className = "account-profile-item";
+						item.append(avatar, document.createTextNode(profile.name || "Profil"));
+						if (profile.id) {
+							const editButton = document.createElement("button");
+							editButton.type = "button";
+							editButton.textContent = "Modifier";
+							editButton.addEventListener("click", () => updateProfile(profile));
+							item.appendChild(editButton);
+							const removeButton = document.createElement("button");
+							removeButton.type = "button";
+							removeButton.textContent = "Supprimer";
+							removeButton.addEventListener("click", async () => {
+								if (!window.confirm(`Supprimer le profil « ${profile.name || "Profil"} » et sa progression ?`)) return;
+								try {
+									await request(`/api/account/profiles/${encodeURIComponent(profile.id)}`, { method: "DELETE" });
+									const activeProfile = JSON.parse(localStorage.getItem("firstseries-active-profile") || "null");
+									if (String(activeProfile?.profileId) === String(profile.id)) {
+										localStorage.removeItem(`firstseries-selected-profile:${activeProfile.userId}`);
+										localStorage.removeItem("firstseries-active-profile");
+									}
+									window.location.reload();
+								} catch (error) { showError(error); }
+							});
+							item.appendChild(removeButton);
+						}
+						return item;
+					}));
+				} catch (error) { console.warn("Chargement des profils:", error.message); }
+			};
+
+			document.querySelector("[data-change-password]")?.addEventListener("click", async () => {
+				const ancienMotDePasse = window.prompt("Entre ton ancien mot de passe :");
+				if (ancienMotDePasse === null) return;
+				const nouveauMotDePasse = window.prompt("Entre ton nouveau mot de passe (10 caractères minimum) :");
+				if (nouveauMotDePasse === null) return;
+				try {
+					await request("/api/auth/password", { method: "PUT", body: JSON.stringify({ ancienMotDePasse, nouveauMotDePasse }) });
+					window.alert("Mot de passe changé avec succès.");
+				} catch (error) { showError(error); }
+			});
+
+				document.querySelector("[data-add-profile]")?.addEventListener("click", () => {
+					const overlay = document.querySelector("[data-account-profile-overlay]");
+					if (overlay) overlay.hidden = false;
+					document.querySelector("#account-profile-name")?.focus();
+				});
+				document.querySelector("[data-account-profile-close]")?.addEventListener("click", () => {
+					document.querySelector("[data-account-profile-overlay]").hidden = true;
+				});
+				document.querySelector("[data-account-profile-form]")?.addEventListener("submit", async (event) => {
+					event.preventDefault();
+					const input = document.querySelector("#account-profile-name");
+					const name = input?.value.trim();
+					if (!name) return;
+					try {
+						const avatar = document.querySelector("#account-profile-avatar")?.value.trim() || "";
+						await request("/api/account/profiles", { method: "POST", body: JSON.stringify({ name, avatar }) });
+						window.location.reload();
+					} catch (error) { showError(error); }
+				});
+
+			document.querySelector("[data-delete-account]")?.addEventListener("click", async () => {
+				if (!window.confirm("Supprimer définitivement ton compte et tes données ?")) return;
+				try {
+					await request("/api/account", { method: "DELETE" });
+					window.location.replace("/app.html");
+				} catch (error) { showError(error); }
+			});
+			const loadAccount = async () => {
+				try {
+					const [account, settings] = await Promise.all([request("/api/auth/me"), request("/api/account/settings")]);
+					document.querySelector("[data-account-email-value]").textContent = account.user.email;
+					document.querySelector("[data-account-email]").textContent = account.user.email;
+					const profiles = await request("/api/account/profiles");
+					const active = profiles.find((profile) => String(profile.id) === String(settings.selected_profile_id)) || profiles[0];
+					if (active) {
+						activeAccountProfile = active;
+						document.querySelector("[data-account-profile-name]").textContent = active.name;
+						const accountAvatar = document.querySelector("[data-account-avatar]");
+						if (active.avatar && /^https?:\/\//i.test(active.avatar)) { const image = document.createElement("img"); image.src = active.avatar; image.alt = ""; accountAvatar.replaceChildren(image); } else accountAvatar.textContent = active.avatar || (active.name[0] || "P").toUpperCase();
+					}
+					document.querySelector("[data-notifications]").checked = settings.notifications !== false;
+					document.querySelector("[data-privacy-mode]").value = settings.privacy_mode || "standard";
+				} catch (error) { showError(error); }
+				loadProfiles();
+			};
+			document.querySelector("[data-edit-active-profile]")?.addEventListener("click", () => {
+				if (activeAccountProfile) updateProfile(activeAccountProfile);
+			});
+			document.querySelector("[data-account-edit-close]")?.addEventListener("click", () => { document.querySelector("[data-account-edit-overlay]").hidden = true; });
+			document.querySelector("[data-account-edit-form]")?.addEventListener("submit", async (event) => { event.preventDefault(); const form = event.currentTarget; const overlay = document.querySelector("[data-account-edit-overlay]"); try { await request(`/api/account/profiles/${encodeURIComponent(overlay.dataset.profileId)}`, { method: "PUT", body: JSON.stringify({ name: document.querySelector("#account-edit-name").value.trim(), avatar: document.querySelector("#account-edit-avatar").value.trim() }) }); overlay.hidden = true; window.location.reload(); } catch (error) { showError(error); } });
+			const editAvatarOptions = document.querySelector("[data-edit-avatar-options]");
+			if (editAvatarOptions) streamingAvatars.forEach((avatar) => { const button = document.createElement("button"); button.type = "button"; button.className = "avatar-option"; button.textContent = avatar; button.title = `Choisir ${avatar}`; button.addEventListener("click", () => { document.querySelector("#account-edit-avatar").value = avatar; editAvatarOptions.querySelectorAll(".avatar-option").forEach((item) => item.classList.remove("is-selected")); button.classList.add("is-selected"); }); editAvatarOptions.appendChild(button); });
+			document.querySelector("[data-logout-all]")?.addEventListener("click", async () => {
+				if (!window.confirm("Déconnecter tous les appareils ?")) return;
+				try { await request("/api/auth/logout-all", { method: "POST" }); window.location.replace("/app.html"); } catch (error) { showError(error); }
+			});
+			const saveSettings = async () => {
+				try { await request("/api/account/settings", { method: "PUT", body: JSON.stringify({ notifications: document.querySelector("[data-notifications]").checked, privacyMode: document.querySelector("[data-privacy-mode]").value }) }); }
+				catch (error) { showError(error); }
+			};
+			document.querySelector("[data-notifications]")?.addEventListener("change", saveSettings);
+			document.querySelector("[data-privacy-mode]")?.addEventListener("change", saveSettings);
+			loadAccount();
+		})();
+	</script>
+  <script src="/js/discovery.js?v=1"></script>
+  <script src="/js/community.js?v=6"></script>
+</body>
+</html>

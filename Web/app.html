@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta name="monetag" content="8d6ada347d4e0709c37d355eab062f88">
+<script defer src="https://cloud.umami.is/script.js" data-website-id="b5afd5fe-b4c7-48dc-a3d2-17f2710abf94"></script>
+  <link rel="icon" type="image/x-icon" href="/favicon.ico">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FirstSeries Streaming</title>
+  <meta name="description" content="Découvre des films, séries et sagas, reprends ta lecture et explore le catalogue FirstSeries.">
+  <link rel="canonical" href="https://firstseries.org/app.html">
+  <meta property="og:type" content="website"><meta property="og:title" content="FirstSeries Streaming"><meta property="og:description" content="Films, séries et sagas au même endroit."><meta property="og:url" content="https://firstseries.org/app.html"><meta property="og:image" content="https://firstseries.org/assets/og.png">
+  <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="FirstSeries Streaming"><meta name="twitter:description" content="Films, séries et sagas au même endroit."><meta name="twitter:image" content="https://firstseries.org/assets/og.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="/css/style.css?v=25">
+  <link rel="stylesheet" href="/css/auth.css?v=7">
+  <link rel="stylesheet" href="/css/cinema-site.css?v=1">
+  <link rel="stylesheet" href="/css/home-cinema.css?v=3">
+  <link rel="stylesheet" href="/css/community.css?v=9">
+  <link rel="stylesheet" href="/css/tv-navigation.css?v=1">
+  <script defer src="/js/tv-navigation.js?v=1"></script>
+</head>
+<body class="cinema-home cinema-site">
+  <a class="cinema-skip-link" href="#catalogue">Aller au catalogue</a>
+
+  <header class="site-header">
+    <div class="header-left">
+      <a href="/app.html" class="logo" aria-label="FirstSeries — Accueil"><img src="/assets/logo-firstseries.svg" alt="FirstSeries"></a>
+    </div>
+
+    <div class="header-center">
+    
+
+      <div class="type-filter-section">
+        <button id="filter-all" type="button" class="filter-chip active" aria-pressed="true">Accueil</button>
+        <button id="filter-series" type="button" class="filter-chip" aria-pressed="false">Séries</button>
+        <button id="filter-films" type="button" class="filter-chip" aria-pressed="false">Films</button>
+        <a class="cinema-nav-link" href="/sagas.html">Sagas</a>
+        <a class="cinema-nav-link" href="/chaines-tv.html">Chaînes TV</a>
+      </div>
+    </div>
+
+    <section id="header-search" class="search-bar-section header-search-collapsible" aria-label="Recherche dans le catalogue" inert>
+      <div class="search-bar-box">
+        <span class="search-bar-icon" aria-hidden="true">⌕</span>
+        <label class="sr-only" for="site-search-input">Rechercher un film ou une série</label>
+        <input type="search" id="site-search-input" class="search-bar-input" placeholder="Rechercher un titre…" autocomplete="off" spellcheck="false" aria-controls="search-suggestions" aria-autocomplete="list">
+        <button id="site-search-clear" type="button" class="search-bar-clear" aria-label="Effacer la recherche">✕</button>
+      </div>
+    </section>
+    <div class="header-right" id="header-auth-zone">
+      <button type="button" class="auth-open-btn" data-auth-open>Se connecter</button>
+      <div class="user-menu" data-user-menu hidden>
+        <button type="button" class="user-menu-button" data-user-menu-button>
+          <span class="user-avatar" data-user-avatar>?</span>
+          <span class="user-name" data-user-name></span>
+        </button>
+        <div class="user-menu-panel" data-user-menu-panel hidden>
+          <div class="user-menu-email" data-user-menu-email></div>
+          <button type="button" data-logout-button>Se déconnecter</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div id="search-overlay" class="search-overlay" aria-hidden="true"></div>
+    <section class="home-intro sr-only" aria-labelledby="home-title">
+      <p class="home-eyebrow">Ton prochain coup de cœur commence ici</p>
+      <h1 id="home-title">Films, séries et sagas au même endroit</h1>
+      <p>Explore le catalogue, retrouve facilement une œuvre et reprends ta lecture là où tu l’avais laissée.</p>
+    </section>
+    <section id="hero-slider" class="hero-slider" aria-label="À la une sur FirstSeries" aria-roledescription="carrousel">
+      <div class="hero-carousel">
+        <div id="hero-track" class="hero-track"></div>
+      </div>
+      <div class="hero-nav">
+        <button id="hero-prev" type="button" class="hero-nav-btn hero-nav-prev" aria-label="Élément précédent">❮</button>
+        <div id="hero-dots" class="hero-dots"></div>
+        <button id="hero-next" type="button" class="hero-nav-btn hero-nav-next" aria-label="Élément suivant">❯</button>
+      </div>
+      <div id="hero-info" class="hero-info" aria-live="polite">
+        <p class="cinema-eyebrow">FirstSeries.org</p>
+        <h2>Ce que vous cherchez est ici !</h2>
+        <p class="synopsis">Films, séries, sagas complètes et bien plus encore !</p>
+        <a class="hero-info-btn" href="#catalogue">Explorer nos films & séries</a>
+      </div>
+    </section>
+    <section id="watching-section" class="watching-section">
+      <div class="watching-section-header">
+        <h2 class="section-title">Reprendre la lecture</h2>
+        <div class="row-nav" aria-label="Navigation des lectures en cours">
+          <button id="watching-prev" type="button" class="row-nav-left" aria-label="Lectures précédentes">❮</button>
+          <button id="watching-next" type="button" class="row-nav-right" aria-label="Lectures suivantes">❯</button>
+        </div>
+      </div>
+      <div id="watching-grid" class="watching-grid"></div>
+      <p id="watching-empty" class="watching-empty">Aucun contenu en cours de lecture pour le moment.</p>
+    </section>
+
+    <div id="catalogue" class="catalogue-section">
+      <h2 class="section-title">Catalogue</h2>
+      <section id="sagas-section" class="sagas-section" hidden>
+        <div class="sagas-section-header">
+          <h2 class="section-title">Sagas internationales</h2>
+          <div class="sagas-nav" aria-label="Navigation des sagas">
+            <button id="sagas-prev" type="button" aria-label="Sagas précédentes">❮</button>
+            <button id="sagas-next" type="button" aria-label="Sagas suivantes">❯</button>
+          </div>
+        </div>
+        <div id="sagas-track" class="sagas-track"></div>
+      </section>
+      <div id="rows-container" class="rows-container" aria-live="polite" aria-busy="true">
+        <div id="loading-msg" class="skeleton-row">
+          <div class="skeleton-card"></div><div class="skeleton-card"></div><div class="skeleton-card"></div>
+          <div class="skeleton-card"></div><div class="skeleton-card"></div><div class="skeleton-card"></div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+    <footer class="site-footer">
+    <p>FirstSeries Streaming x MaxiPhasme</p>
+  </footer>
+
+  <script src="/js/data.js?v=7"></script>
+  <script src="/js/catalogue.js?v=14"></script>
+  <script src="/js/main.js?v=7"></script>
+  <script src="/js/prefetch.js?v=2"></script>
+  <script src="/js/user-auth.js?v=7"></script>
+  <script src="/js/discovery.js?v=1"></script>
+  <script src="/js/community.js?v=6"></script>
+</body>
+</html>

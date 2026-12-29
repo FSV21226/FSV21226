@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: firstseries
+    runtime: node
+    buildCommand: npm ci
+    startCommand: npm start
+    envVars:
+      - key: NODE_VERSION
+        value: 22.22.0
+      - key: HLS_PROXY_SECRET
+        generateValue: true
+      - key: TMDB_API_TOKEN
+        sync: false
+      - key: WEBSHARE_API_KEY
+        sync: false
+      - key: ADMIN_JWT_SECRET
+        sync: false
+      - key: USER_JWT_SECRET
+        sync: false
+      - key: DATABASE_URL
+        sync: false

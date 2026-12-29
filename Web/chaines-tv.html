@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chaînes TV — FirstSeries Streaming</title>
+  <meta name="description" content="Retrouvez les chaînes d’actualité, culturelles et généralistes depuis FirstSeries.">
+  <link rel="icon" type="image/x-icon" href="/favicon.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css?v=25">
+  <link rel="stylesheet" href="/css/cinema-site.css?v=1">
+  <link rel="stylesheet" href="/css/community.css?v=9">
+  <link rel="stylesheet" href="/css/tv-navigation.css?v=1">
+  <link rel="stylesheet" href="/css/channels.css?v=3">
+  <script defer src="/js/tv-navigation.js?v=1"></script>
+  <script defer src="/js/channels.js?v=3"></script>
+</head>
+<body class="cinema-site channels-page">
+  <header class="site-header">
+    <a href="/app.html" class="logo" aria-label="FirstSeries — Accueil"><img src="/assets/logo-firstseries.svg" alt="FirstSeries"></a>
+    <nav class="cinema-navigation" aria-label="Navigation principale">
+      <a href="/app.html">Accueil</a>
+      <a href="/app.html?type=serie">Séries</a>
+      <a href="/app.html?type=film">Films</a>
+      <a href="/sagas.html">Sagas</a>
+      <a href="/chaines-tv.html" aria-current="page">Chaînes TV</a>
+    </nav>
+    <div class="header-right"></div>
+  </header>
+
+  <main>
+    <section class="channels-hero" aria-labelledby="channels-title">
+      <div>
+        <p class="channels-kicker">En direct</p>
+        <h1 id="channels-title">Chaînes TV</h1>
+        <p>Actualité, culture, divertissement et information internationale.</p>
+      </div>
+      <label class="channels-search">
+        <span class="sr-only">Rechercher une chaîne</span>
+        <input id="channel-search" type="search" placeholder="Rechercher une chaîne…" autocomplete="off">
+      </label>
+    </section>
+
+    <div class="channels-toolbar" id="channel-filters" aria-label="Filtrer les chaînes">
+      <button type="button" class="channel-filter active" data-category="Toutes" aria-pressed="true">Toutes</button>
+      <button type="button" class="channel-filter" data-category="Actualité" aria-pressed="false">Actualité</button>
+      <button type="button" class="channel-filter" data-category="Culture" aria-pressed="false">Culture</button>
+      <button type="button" class="channel-filter" data-category="Généraliste" aria-pressed="false">Généraliste</button>
+      <button type="button" class="channel-filter" data-category="International" aria-pressed="false">International</button>
+      <button type="button" class="channel-filter" data-category="Musique" aria-pressed="false">Musique</button>
+      <button type="button" class="channel-filter" data-category="Animation" aria-pressed="false">Animation</button>
+      <button type="button" class="channel-filter" data-category="Jeunesse" aria-pressed="false">Jeunesse</button>
+      <button type="button" class="channel-filter" data-category="Divertissement" aria-pressed="false">Divertissement</button>
+      <button type="button" class="channel-filter" data-category="Cinéma" aria-pressed="false">Cinéma</button>
+      <button type="button" class="channel-filter" data-category="Sport" aria-pressed="false">Sport</button>
+      <button type="button" class="channel-filter" data-category="Canal+" aria-pressed="false">Canal+</button>
+    </div>
+
+    <section class="channels-grid" id="channels-grid" aria-live="polite"></section>
+    <p class="channels-empty" id="channels-empty" hidden>Aucune chaîne ne correspond à votre recherche.</p>
+
+    <section class="channel-player" id="channel-player" aria-label="Lecteur TV" hidden>
+      <div class="channel-player-bar">
+        <div>
+          <span class="channel-player-kicker">Lecture en direct</span>
+          <h2 id="channel-player-title">Chaîne</h2>
+        </div>
+        <button type="button" id="channel-player-close" aria-label="Fermer le lecteur">Fermer ×</button>
+      </div>
+      <div class="channel-player-stage">
+        <video id="channel-video" controls autoplay playsinline></video>
+        <p id="channel-player-status" role="status">Chargement du direct…</p>
+        <button type="button" id="channel-center-play" class="channel-center-play" aria-label="Lire en direct">▶</button>
+        <div class="channel-live-controls" aria-label="Commandes du direct">
+          <button type="button" id="channel-play" class="channel-control" aria-label="Lecture ou pause">▶</button>
+          <span id="channel-live-status" class="channel-live-status"><i></i> Direct</span>
+          <select id="channel-quality" class="channel-quality" aria-label="Qualité vidéo">
+            <option value="-1">Qualité auto</option>
+          </select>
+          <button type="button" id="channel-live-edge" class="channel-control channel-live-edge" aria-label="Revenir au direct">Direct</button>
+          <button type="button" id="channel-fullscreen" class="channel-control" aria-label="Plein écran">⛶</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer"><p>FirstSeries Streaming x MaxiPhasme</p></footer>
+  <script src="/vendor/hls.js"></script>
+</body>
+</html>
