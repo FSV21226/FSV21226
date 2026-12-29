@@ -17,7 +17,7 @@ COPY Web/package.json Web/package-lock.json ./Web/
 RUN cd Web && npm ci --omit=dev
 
 COPY WebV2/package.json WebV2/package-lock.json ./WebV2/
-RUN cd WebV2 && npm ci
+RUN cd WebV2 && npm ci --include=dev
 
 COPY Web ./Web
 COPY WebV2 ./WebV2
