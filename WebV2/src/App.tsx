@@ -967,7 +967,7 @@ function App() {
               className="absolute inset-x-5 bottom-16 max-w-xl sm:inset-x-8 sm:bottom-20 lg:inset-x-10"
             >
               <div className="mb-5 flex items-center gap-2 text-xs font-bold uppercase tracking-[0.22em] text-[#36d6eb]">
-                <Sparkles size={15} /> 15 films récents · lecture HLS vérifiée
+                <Sparkles size={15} /> 15 films récents à découvrir
               </div>
               <h1 className="max-w-xl text-4xl font-black leading-[0.95] tracking-[-0.035em] text-white sm:text-6xl">
                 {heroItem?.title || 'L’AVENTURE'}
