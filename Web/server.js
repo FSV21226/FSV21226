@@ -4164,7 +4164,7 @@ app.get("/api/extract-generic", limiterExtraction, async (req, res) => {
   }
 });
 
-app.get("/api/hls-sources", limiterExtraction, async (req, res) => {
+app.get("/api/hls-sources", async (req, res) => {
   res.set("Cache-Control", "no-store, max-age=0");
   const title = String(req.query.title || "").trim().slice(0, 180);
   const tmdbId = Number.parseInt(String(req.query.tmdbId || ""), 10);
