@@ -333,6 +333,9 @@ export default function HlsPlayer({
       setLoading(true)
       setError('')
       setHlsUnavailable(false)
+      pendingExternalFallbackRef.current = false
+      externalSourcesRef.current = []
+      setExternalSources([])
       try {
         const discovered = await findPremiumHlsSources({
           title,

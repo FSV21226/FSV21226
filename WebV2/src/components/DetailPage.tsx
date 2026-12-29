@@ -246,6 +246,7 @@ export default function DetailPage({ identifier, user, onBack }: Props) {
               {selectedEpisode.episode.numero || 1}
             </h2>
             <HlsPlayer
+              key={`${item.id}-${selectedEpisode.season}-${selectedEpisode.episode.numero || 1}`}
               title={title}
               serieId={item.id}
               tmdbId={item.tmdbId}
@@ -264,6 +265,7 @@ export default function DetailPage({ identifier, user, onBack }: Props) {
           <section className="mb-12">
             <h2 className="mb-5 text-2xl font-bold text-white">Lecture</h2>
             <HlsPlayer
+              key={item.id}
               title={title}
               serieId={item.id}
               tmdbId={item.tmdbId}
